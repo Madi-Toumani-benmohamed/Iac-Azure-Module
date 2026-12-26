@@ -83,3 +83,10 @@ variable "source_image" {
 description = "les sources de l image windows, server ou client, publishern offer, sku, version"
 type        = list(string)
 }
+
+variable "admin_password_windows" {
+  description = "Mot de passe administrateur des VM Windows. A fournir hors Git, par exemple via la variable d'environnement TF_VAR_admin_password_windows."
+  type        = string
+  sensitive   = true
+  # Aucune valeur par defaut : ne jamais commiter ce secret.
+}

@@ -30,3 +30,16 @@ override.tf.json
 
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
 # example: *tfplan*
+
+# Secrets : ne jamais commiter de valeurs sensibles
+*.tfvars
+!terraform.tfvars.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+*.tfplan
