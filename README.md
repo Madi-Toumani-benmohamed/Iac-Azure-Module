@@ -66,3 +66,19 @@ Après avoir terminé l'utilisation du client Windows, vous pouvez supprimer les
 ```sh
 terraform destroy
 ```
+
+## Configuration des secrets
+
+Le mot de passe administrateur des VM Windows n'est plus en clair dans le code :
+il est fourni via la variable Terraform sensible `admin_password_windows`, sans
+valeur par défaut. Fournissez-la hors Git, par exemple :
+
+```sh
+export TF_VAR_admin_password_windows="<mot-de-passe>"
+terraform plan
+```
+
+Ne commitez jamais cette valeur (ni dans un fichier `.tfvars`, ni dans le code).
+Si l'ancien mot de passe en clair a été utilisé sur des ressources encore
+existantes, changez-le côté Azure : il reste présent dans l'historique Git tant
+que celui-ci n'est pas purgé.
